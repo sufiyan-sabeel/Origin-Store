@@ -134,39 +134,39 @@ data class StoreCollection(
 object Defaults {
     const val CACHE_VERSION = "v1_6"
     const val NETWORK_TIMEOUT_MS = 8000L
-    const val RELEASES_API = "https://api.github.com/repos/sabeel-sufiyan/Origin-Store/releases?per_page=8"
-    const val MIRROR_JSON = "https://raw.githubusercontent.com/sabeel-sufiyan/Origin-Store-Data/main/mirror.json"
+    const val RELEASES_API = "https://api.github.com/repos/sufiyan-sabeel/Origin-Store/releases?per_page=8"
+    const val MIRROR_JSON = "https://raw.githubusercontent.com/sufiyan-sabeel/Origin-Store-Data/main/mirror.json"
     /** owner/repo (lowercase) to GitHub stars, built by the mirror workflow so the app never spends API calls on it. */
-    const val STARS_JSON = "https://raw.githubusercontent.com/sabeel-sufiyan/Origin-Store-Data/main/stars.json"
+    const val STARS_JSON = "https://raw.githubusercontent.com/sufiyan-sabeel/Origin-Store-Data/main/stars.json"
     /** GitHub raw first, then JSDelivr, which some networks reach when GitHub is throttled. */
     val CONFIG_URLS = listOf(
-        "https://raw.githubusercontent.com/sabeel-sufiyan/Origin-Store-Data/main/config.json",
-        "https://cdn.jsdelivr.net/gh/sabeel-sufiyan/Origin-Store-Data@main/config.json",
+        "https://raw.githubusercontent.com/sufiyan-sabeel/Origin-Store-Data/main/config.json",
+        "https://cdn.jsdelivr.net/gh/sufiyan-sabeel/Origin-Store-Data@main/config.json",
     )
     /**
      * The tiered data plane: one small bucket per repository, fetched on demand.
      * Origin-Store-Data publishes these from the catalog workflow.
      */
-    const val DATA_BASE = "https://raw.githubusercontent.com/sabeel-sufiyan/Origin-Store-Data/main/"
+    const val DATA_BASE = "https://raw.githubusercontent.com/sufiyan-sabeel/Origin-Store-Data/main/"
     /**
      * apps.json as the catalog workflow publishes it. `version` and `size` are resolved from
      * release data where the workflow could read it, so a card is complete without the mirror.
      */
     val APPS_URLS = listOf(
-        "https://raw.githubusercontent.com/sabeel-sufiyan/Origin-Store-Data/main/apps.json",
-        "https://cdn.jsdelivr.net/gh/sabeel-sufiyan/Origin-Store-Data@main/apps.json",
+        "https://raw.githubusercontent.com/sufiyan-sabeel/Origin-Store-Data/main/apps.json",
+        "https://cdn.jsdelivr.net/gh/sufiyan-sabeel/Origin-Store-Data@main/apps.json",
     )
     val MIRROR_URLS = listOf(
-        "https://raw.githubusercontent.com/sabeel-sufiyan/Origin-Store-Data/main/mirror.json",
-        "https://cdn.jsdelivr.net/gh/sabeel-sufiyan/Origin-Store-Data@main/mirror.json",
+        "https://raw.githubusercontent.com/sufiyan-sabeel/Origin-Store-Data/main/mirror.json",
+        "https://cdn.jsdelivr.net/gh/sufiyan-sabeel/Origin-Store-Data@main/mirror.json",
     )
     val MIRROR_LABELS = listOf("GitHub", "JSDelivr")
     val MICROG_DEPENDENT_APPS = setOf("youtube-revanced", "yt-music-revanced", "google-photos-revanced")
     const val MICROG_INFO_URL = "https://github.com/microg/GmsCore/wiki"
-    const val WEBSITE = "https://sabeel-sufiyan.github.io/Origin-Store"
-    val DEV_SOCIALS = SocialLinks("https://github.com/sabeel-sufiyan", "", "", WEBSITE)
+    const val WEBSITE = "https://sufiyan-sabeel.github.io/Origin-Store"
+    val DEV_SOCIALS = SocialLinks("https://github.com/sufiyan-sabeel", "", "", WEBSITE)
     val DONATION = DonationConfig(null, null, null)
-    val DEV_PROFILE = DevProfile("Umaiz Sufiyan", "https://github.com/sabeel-sufiyan.png", "Building Origin Store: discover, verify, install. No accounts, no tracking, open source.")
+    val DEV_PROFILE = DevProfile("Umaiz Sufiyan", "https://github.com/sufiyan-sabeel.png", "Building Origin Store: discover, verify, install. No accounts, no tracking, open source.")
     const val SUPPORT_EMAIL = "riyazo65ckm@gmail.com"
     const val EASTER_EGG = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
     const val SELF_PACKAGE = "com.origin.store"

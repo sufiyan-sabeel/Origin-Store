@@ -36,7 +36,7 @@ data class DiagReport(
 }
 
 object CatalogDiagnostics {
-    const val URL = "https://raw.githubusercontent.com/sabeel-sufiyan/Origin-Store-Data/main/diagnostics/report.json"
+    const val URL = "https://raw.githubusercontent.com/sufiyan-sabeel/Origin-Store-Data/main/diagnostics/report.json"
 
     @Volatile private var cached: DiagReport? = null
 

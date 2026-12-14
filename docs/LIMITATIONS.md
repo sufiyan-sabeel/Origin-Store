@@ -44,7 +44,7 @@ Honest list, in the order they are likely to matter.
 ## Website
 
 14. **Pages needs one manual toggle.** `site/` and `.github/workflows/pages.yml` are in place and
-    the app's `Defaults.WEBSITE` points at `https://sabeel-sufiyan.github.io/Origin-Store`, but
+    the app's `Defaults.WEBSITE` points at `https://sufiyan-sabeel.github.io/Origin-Store`, but
     the site is not live until the repository owner switches Settings -> Pages -> Source:
     GitHub Actions once. The App token used to build this project cannot enable Pages itself.
 

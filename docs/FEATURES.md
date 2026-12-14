@@ -13,7 +13,7 @@ behaviour modified; **new** = written for Origin Store.
 | Material 3 palette: graphite / ivory / muted teal, light + dark + dusk + AMOLED | new |
 | Deep-link scheme `originstore://` | changed |
 | Splash background and mark colours | changed |
-| Catalog endpoints -> `sabeel-sufiyan/Origin-Store-Data` | changed |
+| Catalog endpoints -> `sufiyan-sabeel/Origin-Store-Data` | changed |
 | Support links, releases API, TV bug-report link, bundle submission link | changed |
 
 ## Security

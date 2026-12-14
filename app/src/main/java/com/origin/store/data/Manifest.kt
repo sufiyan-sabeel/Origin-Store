@@ -14,7 +14,7 @@ import kotlinx.serialization.json.put
  * can diff what the form says against what the catalog will contain.
  */
 object Manifest {
-    const val DATA_REPO = "https://github.com/sabeel-sufiyan/Origin-Store-Data"
+    const val DATA_REPO = "https://github.com/sufiyan-sabeel/Origin-Store-Data"
     const val GUIDE_URL = "$DATA_REPO/blob/main/CONTRIBUTING.md"
     const val SUBMIT_URL = "$DATA_REPO/issues/new?labels=catalog&title="
 

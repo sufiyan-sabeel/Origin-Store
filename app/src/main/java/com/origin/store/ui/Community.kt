@@ -927,7 +927,7 @@ fun CustomBundleSheet(vm: MainViewModel, onDismiss: () -> Unit) = OriginSheet(on
                     runCatching {
                         save(true)
                         val body = bundleIssueBody(title.trim(), desc.trim(), icon, COLOR_CHOICES[color], picked, all, s.userProfile?.name)
-                        vm.tracker.open("https://github.com/sabeel-sufiyan/Origin-Store-Data/issues/new?title=${enc("[Bundle] ${title.trim()}")}&body=${enc(body)}&labels=bundle-submission")
+                        vm.tracker.open("https://github.com/sufiyan-sabeel/Origin-Store-Data/issues/new?title=${enc("[Bundle] ${title.trim()}")}&body=${enc(body)}&labels=bundle-submission")
                     }.onSuccess { step = 3; vm.haptic(H.SUCCESS) }.onFailure { err = it.message ?: ctx.getString(R.string.community_could_not_submit_bundle_try_again) }
                 }, modifier = Modifier.weight(1f).height(56.dp), enabled = can, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.common_submit)) }
             }

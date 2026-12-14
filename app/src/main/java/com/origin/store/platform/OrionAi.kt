@@ -186,7 +186,7 @@ object OriginAi {
 
     internal fun authed(p: AiProvider, key: String, b: Request.Builder) = b.apply {
         if (key.isNotBlank()) header("Authorization", "Bearer $key")
-        if (p == AiProvider.OPENROUTER) { header("HTTP-Referer", "https://github.com/sabeel-sufiyan/Origin-Store"); header("X-Title", "Origin Store") }
+        if (p == AiProvider.OPENROUTER) { header("HTTP-Referer", "https://github.com/sufiyan-sabeel/Origin-Store"); header("X-Title", "Origin Store") }
     }
 
     private fun fail(code: Int, body: String, model: String): AiError {

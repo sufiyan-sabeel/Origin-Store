@@ -147,7 +147,7 @@ class LogicTest {
 
     @Test fun submissionUrls() {
         val u = submissionIssueUrl("[]", 2, "Foo", "1.5.5")
-        assertTrue(u.startsWith("https://github.com/sabeel-sufiyan/Origin-Store-Data/issues/new?title="))
+        assertTrue(u.startsWith("https://github.com/sufiyan-sabeel/Origin-Store-Data/issues/new?title="))
         assertTrue(enc("App Submission [2 Apps] - Foo") in u)
         val body = bundleIssueBody("T", "D", "fa-bolt", "c", listOf("a", "zz"), listOf(AppItem(id = "a", name = "A", packageName = "p.a")), null)
         assertTrue("- **A** (`a`) · `p.a`" in body)
@@ -844,11 +844,11 @@ class LogicTest {
         assertEquals(Defaults.CONFIG_URLS.size, Defaults.MIRROR_URLS.size)
         assertEquals(Defaults.CONFIG_URLS.size, Defaults.MIRROR_LABELS.size)
         assertEquals(listOf("GitHub", "JSDelivr"), Defaults.MIRROR_LABELS)
-        assertEquals("https://cdn.jsdelivr.net/gh/sabeel-sufiyan/Origin-Store-Data@main/config.json", Defaults.CONFIG_URLS[1])
-        assertEquals("https://raw.githubusercontent.com/sabeel-sufiyan/Origin-Store-Data/main/apps.json", Defaults.APPS_URLS[0])
-        assertEquals("https://cdn.jsdelivr.net/gh/sabeel-sufiyan/Origin-Store-Data@main/apps.json", Defaults.APPS_URLS[1])
-        assertEquals("https://raw.githubusercontent.com/sabeel-sufiyan/Origin-Store-Data/main/mirror.json", Defaults.MIRROR_URLS[0])
-        assertEquals("https://cdn.jsdelivr.net/gh/sabeel-sufiyan/Origin-Store-Data@main/mirror.json", Defaults.MIRROR_URLS[1])
+        assertEquals("https://cdn.jsdelivr.net/gh/sufiyan-sabeel/Origin-Store-Data@main/config.json", Defaults.CONFIG_URLS[1])
+        assertEquals("https://raw.githubusercontent.com/sufiyan-sabeel/Origin-Store-Data/main/apps.json", Defaults.APPS_URLS[0])
+        assertEquals("https://cdn.jsdelivr.net/gh/sufiyan-sabeel/Origin-Store-Data@main/apps.json", Defaults.APPS_URLS[1])
+        assertEquals("https://raw.githubusercontent.com/sufiyan-sabeel/Origin-Store-Data/main/mirror.json", Defaults.MIRROR_URLS[0])
+        assertEquals("https://cdn.jsdelivr.net/gh/sufiyan-sabeel/Origin-Store-Data@main/mirror.json", Defaults.MIRROR_URLS[1])
     }
 
     @Test fun mirrorFallbackStaysOnSingleHost() = kotlinx.coroutines.runBlocking {
@@ -1794,22 +1794,22 @@ class LogicTest {
             type = "Stable",
             version = "3.5.4",
             date = "2026-12-04T14:46:11Z",
-            variants = listOf(AppVariant("Universal", "https://github.com/sabeel-sufiyan/Origin-Store/releases/download/3.5.4/app-release.apk", 12_080_415L, "app-release.apk", date = "2026-12-04T14:41:39Z")),
+            variants = listOf(AppVariant("Universal", "https://github.com/sufiyan-sabeel/Origin-Store/releases/download/3.5.4/app-release.apk", 12_080_415L, "app-release.apk", date = "2026-12-04T14:41:39Z")),
             tag = "3.5.4",
         )
         val originLibraryApp = AppItem(
             id = "origin-store",
             name = "Origin Store",
-            author = "sabeel-sufiyan",
+            author = "sufiyan-sabeel",
             packageName = "com.origin.store",
-            repoUrl = "https://github.com/sabeel-sufiyan/Origin-Store",
-            githubRepo = "sabeel-sufiyan/Origin-Store",
+            repoUrl = "https://github.com/sufiyan-sabeel/Origin-Store",
+            githubRepo = "sufiyan-sabeel/Origin-Store",
             latestVersion = "3.5.4",
             availableVersions = listOf(originRelease),
         )
         val originOrbitApp = OrbitApp(
             id = "orbit:github/rookieenough/origin-store",
-            url = "https://github.com/sabeel-sufiyan/Origin-Store",
+            url = "https://github.com/sufiyan-sabeel/Origin-Store",
             name = "Origin Store",
             packageName = "com.origin.store",
             versions = listOf(originRelease),

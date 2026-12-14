@@ -4,10 +4,10 @@
 
 An independent, open-source Android app marketplace. It reads a public catalog from GitHub, installs APKs from the publisher's own release page, and shows you what it knows about a file before you install it. No account, no server, no telemetry.
 
-[![Build](https://github.com/sabeel-sufiyan/Origin-Store/actions/workflows/build.yml/badge.svg)](https://github.com/sabeel-sufiyan/Origin-Store/actions/workflows/build.yml)
+[![Build](https://github.com/sufiyan-sabeel/Origin-Store/actions/workflows/build.yml/badge.svg)](https://github.com/sufiyan-sabeel/Origin-Store/actions/workflows/build.yml)
 
-- **Catalog:** [sabeel-sufiyan/Origin-Store-Data](https://github.com/sabeel-sufiyan/Origin-Store-Data) — 1,918 listings
-- **Website:** https://sabeel-sufiyan.github.io/Origin-Store
+- **Catalog:** [sufiyan-sabeel/Origin-Store-Data](https://github.com/sufiyan-sabeel/Origin-Store-Data) — 1,918 listings
+- **Website:** https://sufiyan-sabeel.github.io/Origin-Store
 - **Creator:** Umaiz Sufiyan
 - **Package:** `com.origin.store` · **Deep link:** `originstore://`
 
@@ -21,7 +21,7 @@ Every release publishes three APKs. Pick by phone, or take the universal one if 
 | `origin-store-1.0.0-armv7a.apk` | Older 32-bit ARM phones | 10.4 MB |
 | `origin-store-1.0.0-universal.apk` | Anything else, or if neither installs | 14.5 MB |
 
-Get them from the [latest release](https://github.com/sabeel-sufiyan/Origin-Store/releases/latest), which also carries `SHA256SUMS.txt`. Minimum Android 7.0 (API 24). Package `com.origin.store`.
+Get them from the [latest release](https://github.com/sufiyan-sabeel/Origin-Store/releases/latest), which also carries `SHA256SUMS.txt`. Minimum Android 7.0 (API 24). Package `com.origin.store`.
 
 > **Signing status:** release APKs are signed with the Android debug key until the four keystore secrets are added to the repository. They install and run normally; the caveat is that a later build signed with a different key needs the old app uninstalled first. Adding `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` fixes that permanently.
 
@@ -78,7 +78,7 @@ check them. It is never reported as `UNSIGNED`, and never as `VERIFIED`.
 Requirements: JDK 25, Android SDK 37, Gradle 9.7 (wrapper included).
 
 ```bash
-git clone https://github.com/sabeel-sufiyan/Origin-Store.git
+git clone https://github.com/sufiyan-sabeel/Origin-Store.git
 cd Origin-Store
 ./gradlew :app:assembleDebug          # debug APK
 ./gradlew :app:testDebugUnitTest      # unit tests
@@ -93,7 +93,7 @@ The one dependency that only ships on JitPack is `com.github.MuntashirAkon:libad
 
 1. Open **Developer Publishing Center** in the app.
 2. Fill in the repository or direct download link; the app resolves the package name, icon and screenshots where it can.
-3. Export the manifest (JSON) and open a pull request against [Origin-Store-Data](https://github.com/sabeel-sufiyan/Origin-Store-Data).
+3. Export the manifest (JSON) and open a pull request against [Origin-Store-Data](https://github.com/sufiyan-sabeel/Origin-Store-Data).
 4. CI validates the entry. A maintainer reviews it by hand — **a valid file is not an automatic approval**.
 
 Prefer to stay independent? Host your own manifest anywhere public and add its URL. Publishing never requires this repository.

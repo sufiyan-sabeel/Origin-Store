@@ -1,9 +1,9 @@
 # Contributing to Origin Store
 
-Thanks for helping! Origin is a native Kotlin / Jetpack Compose Android app, with the catalog living in [Origin-Store-Data](https://github.com/sabeel-sufiyan/Origin-Store-Data). Pick the right repo:
+Thanks for helping! Origin is a native Kotlin / Jetpack Compose Android app, with the catalog living in [Origin-Store-Data](https://github.com/sufiyan-sabeel/Origin-Store-Data). Pick the right repo:
 
 - **Client bugs and features** (UI, downloads, installs, settings) → this repo
-- **Catalog listings, apps.json, data-plane scripts** → [Origin-Store-Data](https://github.com/sabeel-sufiyan/Origin-Store-Data)
+- **Catalog listings, apps.json, data-plane scripts** → [Origin-Store-Data](https://github.com/sufiyan-sabeel/Origin-Store-Data)
 
 ## Build
 
