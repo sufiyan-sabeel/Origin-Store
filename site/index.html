@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Origin Store — Discover. Verify. Install.</title>
+<meta name="description" content="An independent, open-source Android app marketplace. No account, no tracking, and a verification report that says what it does not prove.">
+<style>
+  :root{--graphite:#14161A;--graphite-2:#1B1F24;--ivory:#F5F2EA;--teal:#4E9E97;--muted:#9AA4AC}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--graphite);color:var(--ivory);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:72px 24px}
+  .mark{width:96px;height:96px}
+  h1{font-size:clamp(32px,6vw,52px);line-height:1.1;margin:28px 0 8px;letter-spacing:-.02em}
+  .tag{color:var(--teal);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+  p.lede{color:var(--muted);font-size:19px;max-width:56ch}
+  .row{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0}
+  a.btn{display:inline-block;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600;background:var(--teal);color:#08110F}
+  a.ghost{border:1px solid #333A40;color:var(--ivory);background:transparent}
+  section{margin-top:56px}
+  h2{font-size:20px;margin:0 0 12px}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #262C31;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  .yes{color:var(--teal)}
+  footer{margin-top:64px;color:var(--muted);font-size:14px}
+  code{background:var(--graphite-2);padding:2px 6px;border-radius:6px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <svg class="mark" viewBox="0 0 108 108" aria-label="Origin Store mark">
+    <path stroke="#F5F2EA" stroke-width="4.6" stroke-linecap="round" fill="none"
+      d="M77.78,61.73 A25,25 0 0 1 61.73,77.78 M46.27,77.78 A25,25 0 0 1 30.22,61.73 M30.22,46.27 A25,25 0 0 1 46.27,30.22 M61.73,30.22 A25,25 0 0 1 77.78,46.27"/>
+    <path stroke="#F5F2EA" stroke-width="4.6" stroke-linecap="round" fill="none"
+      d="M54,20.55 L54,25.09 M54,82.91 L54,87.45 M20.55,54 L25.09,54 M82.91,54 L87.45,54"/>
+    <path fill="#4E9E97" d="M54,42.9 A11.1,11.1 0 1 0 54,65.1 A11.1,11.1 0 1 0 54,42.9 Z"/>
+  </svg>
+
+  <div class="tag">Discover · Verify · Install</div>
+  <h1>Origin Store</h1>
+  <p class="lede">An independent, open-source Android app marketplace. It reads a public catalog from GitHub, installs APKs from the publisher's own release page, and shows you what it knows about a file before you install it. No account. No telemetry.</p>
+
+  <div class="row">
+    <a class="btn" href="https://github.com/sabeel-sufiyan/Origin-Store/releases">Download</a>
+    <a class="btn ghost" href="https://github.com/sabeel-sufiyan/Origin-Store">Source</a>
+    <a class="btn ghost" href="https://github.com/sabeel-sufiyan/Origin-Store-Data">Catalog</a>
+  </div>
+
+  <section>
+    <h2>What verification actually proves</h2>
+    <table>
+      <thead><tr><th>Check</th><th>Proves</th><th>Does not prove</th></tr></thead>
+      <tbody>
+        <tr><td>SHA-256</td><td class="yes">The bytes you install are the bytes that were downloaded</td><td>What the app does</td></tr>
+        <tr><td>Signing certificate</td><td class="yes">Which key signed this build, and whether it changed</td><td>That the signer is trustworthy</td></tr>
+        <tr><td>Declared identity</td><td class="yes">What the APK itself claims</td><td>That the listing is accurate</td></tr>
+        <tr><td>Threat intelligence</td><td>Nothing, until a scan service is configured</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p class="lede" style="margin-top:16px">A file can be intact, correctly signed, and still be something you should not install. Origin Store never calls an app malware-free.</p>
+  </section>
+
+  <section>
+    <h2>Publish without an account</h2>
+    <p class="lede">Fill in the Developer Publishing Center, export the manifest, open a pull request against the catalog. GitHub authentication is needed for the pull request; there is no Origin Store account, no Firebase and no private backend.</p>
+    <p class="lede">Prefer independence? Host your own manifest anywhere public and point the app at it with <code>originstore://</code>.</p>
+  </section>
+
+  <footer>
+    GPL-3.0 · A fork of <a style="color:var(--teal)" href="https://github.com/RookieEnough/Orion-Store">Orion Store</a> by RookieEnough · Created by Umaiz Sufiyan
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Catalog / app request
+    url: https://github.com/sabeel-sufiyan/Origin-Store-Data/issues
+    about: Missing app, wrong version, or a bad listing — that data lives in Origin-Store-Data.
+  - name: Origin Store website
+    url: https://originstore.pages.dev
+    about: Docs and download.

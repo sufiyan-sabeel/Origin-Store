@@ -1,0 +1,32 @@
+# Android build output
+.gradle/
+.kotlin/
+build/
+captures/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+/app/release/
+.idea/
+*.iml
+
+# Scratch
+node_modules/
+dist/
+.env
+.env.local
+.DS_Store
+Thumbs.db
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.vscode/
+__pycache__/
+sounds/
+app/src/main/res/raw/*.wav
+
+# Local data snapshots (the catalog lives in Origin-Store-Data)
+/apps.json
+/config.json
+/mirror.json

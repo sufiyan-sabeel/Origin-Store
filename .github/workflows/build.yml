@@ -1,0 +1,178 @@
+name: Build
+
+on:
+  push:
+    branches: ['main']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Prepare Android SDK
+        # The runner image already ships the SDK; setup-android's own `sdkmanager tools`
+        # call fails on current cmdline-tools, so install what is missing directly and
+        # let AGP fetch anything else it needs.
+        continue-on-error: true
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER=$(find "$ANDROID_HOME" -name sdkmanager -type f | head -1)
+          yes | "$SDKMANAGER" --install "platform-tools" "platforms;android-37" "build-tools;37.0.0" || true
+          ls "$ANDROID_HOME/platforms" || true
+
+      - name: Gradle cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', 'gradle/wrapper/gradle-wrapper.properties', 'gradle/libs.versions.toml') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: Run unit tests
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testDebugUnitTest --no-daemon --stacktrace
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-report
+          path: app/build/reports/tests/testDebugUnitTest
+          if-no-files-found: ignore
+
+  debug-apk:
+    name: Debug APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Prepare Android SDK
+        # The runner image already ships the SDK; setup-android's own `sdkmanager tools`
+        # call fails on current cmdline-tools, so install what is missing directly and
+        # let AGP fetch anything else it needs.
+        continue-on-error: true
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER=$(find "$ANDROID_HOME" -name sdkmanager -type f | head -1)
+          yes | "$SDKMANAGER" --install "platform-tools" "platforms;android-37" "build-tools;37.0.0" || true
+          ls "$ANDROID_HOME/platforms" || true
+
+      - name: Gradle cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle.kts', 'gradle/wrapper/gradle-wrapper.properties', 'gradle/libs.versions.toml') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: Assemble debug
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug --no-daemon --stacktrace
+
+      - name: Verify the package identity
+        run: |
+          APK=$(find app/build/outputs/apk/debug -name '*.apk' | head -1)
+          echo "APK: $APK"
+          $ANDROID_HOME/build-tools/37.0.0/aapt2 dump badging "$APK" | head -5
+          $ANDROID_HOME/build-tools/37.0.0/aapt2 dump badging "$APK" | grep -q "package: name='com.origin.store'" \
+            || { echo "::error::package id is not com.origin.store"; exit 1; }
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: origin-store-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    # Lint findings are reported, not gated: this fork inherits a large codebase and a
+    # blocking lint job would stop the APK from building on unrelated warnings.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Prepare Android SDK
+        continue-on-error: true
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER=$(find "$ANDROID_HOME" -name sdkmanager -type f | head -1)
+          yes | "$SDKMANAGER" --install "platform-tools" "platforms;android-37" "build-tools;37.0.0" || true
+      - name: Run lint
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:lintDebug --no-daemon || true
+      - name: Upload lint report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-report
+          path: app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore
+
+  fdroid-live:
+    name: F-Droid live index verification
+    runs-on: ubuntu-latest
+    # The only place the real signed index can be verified: this sandbox cannot reach f-droid.org.
+    # A gate: this verifies the real signed index against the pinned F-Droid key. If it fails,
+    # either F-Droid rotated its key (a human must look) or our verification broke.
+    continue-on-error: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Prepare Android SDK
+        continue-on-error: true
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER=$(find "$ANDROID_HOME" -name sdkmanager -type f | head -1)
+          yes | "$SDKMANAGER" --install "platform-tools" "platforms;android-37" "build-tools;37.0.0" || true
+      - name: Verify the signed F-Droid index
+        env:
+          FDROID_LIVE: '1'
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testDebugUnitTest --tests "com.origin.store.providers.FDroidLiveIndexTest" --no-daemon --stacktrace
+
+      - name: Show what the verifier saw
+        if: always()
+        run: |
+          for f in app/build/test-results/testDebugUnitTest/*.xml; do
+            echo "== $f"; sed -n '1,160p' "$f"
+          done || echo "no test results"

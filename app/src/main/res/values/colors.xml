@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="splash_bg">#FAFAF8</color>
+    <color name="splash_shape">#14161A</color>
+    <color name="splash_logo">#F5F2EA</color>
+    <color name="origin_teal">#4E9E97</color>
+    <color name="origin_ivory">#F5F2EA</color>
+    <color name="origin_graphite">#14161A</color>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Origin Store mark: a teal origin point inside a broken ivory ring with four radial ticks.
+     Drawn inside the adaptive-icon safe zone so no launcher mask crops it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="4.6" android:strokeLineCap="round" android:pathData="M77.78,61.73 A25.00,25.00 0 0,1 61.73,77.78 M46.27,77.78 A25.00,25.00 0 0,1 30.22,61.73 M30.22,46.27 A25.00,25.00 0 0,1 46.27,30.22 M61.73,30.22 A25.00,25.00 0 0,1 77.78,46.27" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="4.6" android:strokeLineCap="round" android:pathData="M54.00,20.55 L54.00,25.09 M54.00,82.91 L54.00,87.45 M20.55,54.00 L25.09,54.00 M82.91,54.00 L87.45,54.00" />
+    <path android:fillColor="#FFFFFF" android:pathData="M54,42.00 A12.00,12.00 0 1,0 54,66.00 A12.00,12.00 0 1,0 54,42.00 Z" />
+</vector>

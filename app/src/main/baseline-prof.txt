@@ -1,0 +1,2 @@
+HSPLcom/origin/store/**;->**(**)**
+Lcom/origin/store/**;
